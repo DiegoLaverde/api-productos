@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: api-productos
+  # Lee variables de un archivo .env local si existe (nunca se sube a GitHub)
+  config:
+    import: optional:file:.env[.properties]
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/productos_db}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+  jpa:
+    hibernate:
+      # El ORM crea/actualiza la tabla "productos" a partir de la entidad. Sin SQL manual.
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+server:
+  port: ${SERVER_PORT:8080}
+  error:
+    include-stacktrace: never
+    include-message: never
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+    tags-sorter: alpha
+
+logging:
+  level:
+    # Muestra en consola el SQL que genera Hibernate (útil para evidenciar el ORM)
+    org.hibernate.SQL: ${SQL_LOG_LEVEL:DEBUG}
